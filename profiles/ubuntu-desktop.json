@@ -1,0 +1,13 @@
+{
+  "name": "Ubuntu 24.04 LTS Desktop",
+  "source": {
+    "type": "download",
+    "url": "https://releases.ubuntu.com/24.04/ubuntu-24.04-desktop-amd64.iso",
+    "checksumType": "sha256"
+  },
+  "target": {
+    "min_size_gb": 8
+  },
+  "verify": true,
+  "notes": "Ubuntu Noble Numbat - Langzeit-Support bis 2029"
+}

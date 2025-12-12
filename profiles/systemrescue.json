@@ -1,0 +1,13 @@
+{
+  "name": "SystemRescue 11",
+  "source": {
+    "type": "download",
+    "url": "https://sourceforge.net/projects/systemrescuecd/files/sysresccd-x86/11.01/systemrescue-11.01-amd64.iso/download",
+    "checksumType": "sha256"
+  },
+  "target": {
+    "min_size_gb": 2
+  },
+  "verify": true,
+  "notes": "Rescue-System mit GParted, fsck, Testdisk, etc."
+}

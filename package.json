@@ -1,0 +1,140 @@
+{
+  "name": "usb-multitool",
+  "displayName": "USB Multitool",
+  "publisher": "usb-multitool",
+  "description": "Control Panel für USB-Operationen: Discovery, Flashing, Ventoy, Boot-Kit Profiles, QEMU Test-Drive.",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usb-multitool/usb-multitool"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "usb-multitool.scanDevices",
+        "title": "USB: Scan Devices"
+      },
+      {
+        "command": "usb-multitool.flashImage",
+        "title": "USB: Flash Image"
+      },
+      {
+        "command": "usb-multitool.testBoot",
+        "title": "USB: Test Boot (QEMU)"
+      },
+      {
+        "command": "usb-multitool.installVentoy",
+        "title": "USB: Install Ventoy"
+      },
+      {
+        "command": "usb-multitool.copyToVentoy",
+        "title": "USB: Copy ISO to Ventoy"
+      },
+      {
+        "command": "usb-multitool.downloadIso",
+        "title": "USB: Download ISO"
+      },
+      {
+        "command": "usb-multitool.generateConfig",
+        "title": "USB: Generate Config (Cloud-Init)"
+      },
+      {
+        "command": "usb-multitool.backupDevice",
+        "title": "USB: Backup Device to Image"
+      },
+      {
+        "command": "usb-multitool.restoreDevice",
+        "title": "USB: Restore Image to Device"
+      },
+      {
+        "command": "usb-multitool.updateCatalog",
+        "title": "USB: Update ISO Catalog"
+      },
+      {
+        "command": "usb-multitool.flashWizard",
+        "title": "USB: Flash Wizard (GUI)"
+      }
+    ],
+    "configuration": {
+        "title": "USB Multitool",
+        "properties": {
+            "usbMultitool.ventoyPath": {
+                "type": "string",
+                "default": "",
+                "description": "Path to Ventoy2Disk executable or script."
+            }
+        }
+    },
+    "menus": {
+        "view/item/context": [
+            {
+                "command": "usb-multitool.testBoot",
+                "when": "view == usb-multitool.devices && viewItem == device",
+                "group": "inline"
+            },
+            {
+                "command": "usb-multitool.flashImage",
+                "when": "view == usb-multitool.devices && viewItem == device",
+                "group": "inline"
+            },
+            {
+                "command": "usb-multitool.installVentoy",
+                "when": "view == usb-multitool.devices && viewItem == device",
+                "group": "2_ventoy"
+            }
+        ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "usb-multitool-view",
+          "title": "USB Multitool",
+          "icon": "resources/usb-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "usb-multitool-view": [
+        {
+          "id": "usb-multitool.devices",
+          "name": "Devices"
+        },
+        {
+          "id": "usb-multitool.profiles",
+          "name": "Profiles"
+        },
+        {
+          "id": "usb-multitool.history",
+          "name": "History"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.0",
+    "ts-loader": "^9.5.1",
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.4"
+  }
+}

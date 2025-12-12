@@ -1,0 +1,20 @@
+{
+  "name": "Proxmox VE 8.2",
+  "source": {
+    "type": "download",
+    "url": "https://enterprise.proxmox.com/iso/proxmox-ve-8.2-1.iso",
+    "checksum": "sha256:..."
+  },
+  "target": {
+    "min_size_gb": 4,
+    "preferred_filesystem": "hidden"
+  },
+  "steps": [
+    {
+      "action": "flash",
+      "tool": "dd"
+    }
+  ],
+  "verify": true,
+  "notes": "Standard Proxmox Installer"
+}

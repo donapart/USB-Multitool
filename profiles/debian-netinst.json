@@ -1,0 +1,13 @@
+{
+  "name": "Debian 12 Netinst",
+  "source": {
+    "type": "download",
+    "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-12.5.0-amd64-netinst.iso",
+    "checksumType": "sha256"
+  },
+  "target": {
+    "min_size_gb": 2
+  },
+  "verify": true,
+  "notes": "Debian 12 'Bookworm' Network Installer"
+}
