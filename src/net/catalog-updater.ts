@@ -14,6 +14,8 @@ export interface IsoCatalogEntry {
 
 export class IsoCatalogUpdater {
     private catalogUrl = 'https://raw.githubusercontent.com/usb-multitool/iso-catalog/main/catalog.json';
+    private _onCatalogUpdated = new vscode.EventEmitter<IsoCatalogEntry[]>();
+    public readonly onCatalogUpdated = this._onCatalogUpdated.event;
     
     public async fetchRemoteCatalog(): Promise<IsoCatalogEntry[] | null> {
         return new Promise((resolve) => {
@@ -47,9 +49,58 @@ export class IsoCatalogUpdater {
         
         if (remote) {
             fs.writeFileSync(localPath, JSON.stringify(remote, null, 2));
+            this._onCatalogUpdated.fire(remote);
             return true;
         }
         return false;
+    }
+
+    /**
+     * Auto-update catalog in background (non-blocking)
+     */
+    public async autoUpdate(localPath: string): Promise<void> {
+        try {
+            const remote = await this.fetchRemoteCatalog();
+            if (remote) {
+                const local = this.loadLocalCatalog(localPath);
+                const updates = await this.checkForUpdates(local);
+                
+                if (updates.length > 0) {
+                    // Update local catalog
+                    fs.writeFileSync(localPath, JSON.stringify(remote, null, 2));
+                    this._onCatalogUpdated.fire(updates);
+                    
+                    // Show notification
+                    vscode.window.showInformationMessage(
+                        `📦 ISO Catalog updated: ${updates.length} new/updated entries available`,
+                        'View Updates'
+                    ).then(action => {
+                        if (action === 'View Updates') {
+                            vscode.commands.executeCommand('usb-multitool.downloadIso');
+                        }
+                    });
+                }
+            }
+        } catch (e) {
+            // Silent fail for auto-update
+            console.error('Auto-update failed:', e);
+        }
+    }
+
+    private loadLocalCatalog(localPath: string): IsoCatalogEntry[] {
+        try {
+            if (fs.existsSync(localPath)) {
+                const content = fs.readFileSync(localPath, 'utf8');
+                return JSON.parse(content);
+            }
+        } catch {
+            // Ignore errors
+        }
+        return [];
+    }
+
+    public dispose(): void {
+        this._onCatalogUpdated.dispose();
     }
 
     public async checkForUpdates(localCatalog: IsoCatalogEntry[]): Promise<IsoCatalogEntry[]> {

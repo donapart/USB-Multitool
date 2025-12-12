@@ -2,8 +2,8 @@
   "name": "usb-multitool",
   "displayName": "USB Multitool",
   "publisher": "usb-multitool",
-  "description": "Control Panel für USB-Operationen: Discovery, Flashing, Ventoy, Boot-Kit Profiles, QEMU Test-Drive.",
-  "version": "1.0.0",
+  "description": "Power-User Control Panel für USB-Operationen: Enhanced Flash Wizard, Safety Guards, Profiles, History, QEMU Test-Boot, Ventoy Management.",
+  "version": "2.1.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/usb-multitool/usb-multitool"
@@ -61,7 +61,76 @@
       {
         "command": "usb-multitool.flashWizard",
         "title": "USB: Flash Wizard (GUI)"
+      },
+      {
+        "command": "usb-multitool.showLogs",
+        "title": "USB: Show Output Logs"
+      },
+      {
+        "command": "usb-multitool.createProfile",
+        "title": "USB: Create Profile",
+        "icon": "$(add)"
+      },
+      {
+        "command": "usb-multitool.editProfile",
+        "title": "Edit Profile",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "usb-multitool.deleteProfile",
+        "title": "Delete Profile",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "usb-multitool.duplicateProfile",
+        "title": "Duplicate Profile",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "usb-multitool.applyProfile",
+        "title": "Apply Profile",
+        "icon": "$(play)"
+      },
+      {
+        "command": "usb-multitool.refreshProfiles",
+        "title": "Refresh Profiles",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "usb-multitool.createFromTemplate",
+        "title": "USB: Create Profile from Template",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "usb-multitool.showTemplateGallery",
+        "title": "USB: Show Template Gallery",
+        "icon": "$(library)"
+      },
+      {
+        "command": "usb-multitool.healthCheck",
+        "title": "USB: Health Check (Quick)"
+      },
+      {
+        "command": "usb-multitool.healthCheckFull",
+        "title": "USB: Health Check (Full - Slow)"
       }
+    ],
+    "keybindings": [
+        {
+            "command": "usb-multitool.scanDevices",
+            "key": "ctrl+shift+u",
+            "mac": "cmd+shift+u"
+        },
+        {
+            "command": "usb-multitool.flashWizard",
+            "key": "ctrl+shift+f",
+            "mac": "cmd+shift+f"
+        },
+        {
+            "command": "usb-multitool.showLogs",
+            "key": "ctrl+shift+l",
+            "mac": "cmd+shift+l"
+        }
     ],
     "configuration": {
         "title": "USB Multitool",
@@ -70,10 +139,74 @@
                 "type": "string",
                 "default": "",
                 "description": "Path to Ventoy2Disk executable or script."
+            },
+            "usbMultitool.qemuPath": {
+                "type": "string",
+                "default": "",
+                "description": "Path to QEMU executable (qemu-system-x86_64)."
+            },
+            "usbMultitool.downloadDirectory": {
+                "type": "string",
+                "default": "",
+                "description": "Default directory for ISO downloads. Uses workspace root if empty."
+            },
+            "usbMultitool.verifyAfterFlash": {
+                "type": "boolean",
+                "default": false,
+                "description": "Automatically verify data after flashing (slower but safer)."
+            },
+            "usbMultitool.ejectAfterFlash": {
+                "type": "boolean",
+                "default": true,
+                "description": "Safely eject device after successful flash operation."
+            },
+            "usbMultitool.showExecutionPlan": {
+                "type": "boolean",
+                "default": true,
+                "description": "Show detailed execution plan before destructive operations."
+            },
+            "usbMultitool.confirmationMode": {
+                "type": "string",
+                "default": "typed",
+                "enum": ["typed", "dialog", "both"],
+                "enumDescriptions": [
+                    "Require typing confirmation code (most secure)",
+                    "Simple dialog confirmation",
+                    "Both dialog and typed confirmation"
+                ],
+                "description": "Confirmation mode for destructive operations."
+            },
+            "usbMultitool.logLevel": {
+                "type": "string",
+                "default": "info",
+                "enum": ["debug", "info", "warn", "error"],
+                "description": "Minimum log level for Output Channel."
             }
         }
     },
     "menus": {
+        "view/title": [
+            {
+                "command": "usb-multitool.scanDevices",
+                "when": "view == usb-multitool.devices",
+                "group": "navigation"
+            },
+            {
+                "command": "usb-multitool.createProfile",
+                "when": "view == usb-multitool.profiles",
+                "group": "navigation"
+            },
+            {
+                "command": "usb-multitool.createFromTemplate",
+                "when": "view == usb-multitool.profiles",
+                "group": "navigation"
+            },
+            {
+                "command": "usb-multitool.refreshProfiles",
+                "when": "view == usb-multitool.profiles",
+                "group": "navigation"
+            }
+        ],
         "view/item/context": [
             {
                 "command": "usb-multitool.testBoot",
@@ -89,6 +222,31 @@
                 "command": "usb-multitool.installVentoy",
                 "when": "view == usb-multitool.devices && viewItem == device",
                 "group": "2_ventoy"
+            },
+            {
+                "command": "usb-multitool.healthCheck",
+                "when": "view == usb-multitool.devices && viewItem == device",
+                "group": "3_health"
+            },
+            {
+                "command": "usb-multitool.applyProfile",
+                "when": "view == usb-multitool.profiles && viewItem == profile",
+                "group": "inline"
+            },
+            {
+                "command": "usb-multitool.editProfile",
+                "when": "view == usb-multitool.profiles && viewItem == profile",
+                "group": "1_edit"
+            },
+            {
+                "command": "usb-multitool.duplicateProfile",
+                "when": "view == usb-multitool.profiles && viewItem == profile",
+                "group": "1_edit"
+            },
+            {
+                "command": "usb-multitool.deleteProfile",
+                "when": "view == usb-multitool.profiles && viewItem == profile",
+                "group": "2_delete"
             }
         ]
     },
@@ -129,12 +287,16 @@
   "devDependencies": {
     "@types/vscode": "^1.90.0",
     "@types/node": "20.x",
+    "@types/mocha": "^10.0.6",
+    "@vscode/test-electron": "^2.3.8",
     "@typescript-eslint/eslint-plugin": "^7.0.0",
     "@typescript-eslint/parser": "^7.0.0",
     "eslint": "^8.56.0",
     "typescript": "^5.3.0",
     "ts-loader": "^9.5.1",
     "webpack": "^5.90.0",
-    "webpack-cli": "^5.1.4"
+    "webpack-cli": "^5.1.4",
+    "mocha": "^10.2.0",
+    "glob": "^10.3.10"
   }
 }

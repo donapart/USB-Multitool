@@ -1,0 +1,44 @@
+{
+  "name": "Windows 11 Installation Media",
+  "description": "Windows 11 ISO with unattended installation",
+  "source": {
+    "type": "download",
+    "url": "https://www.microsoft.com/software-download/windows11",
+    "checksum": "sha256:",
+    "checksumType": "sha256",
+    "note": "URL may require manual download from Microsoft website"
+  },
+  "target": {
+    "minSizeGB": 8,
+    "preferredFS": "ntfs",
+    "label": "WIN11_INSTALL"
+  },
+  "steps": [
+    {
+      "action": "download",
+      "params": {
+        "verify": true
+      }
+    },
+    {
+      "action": "flash",
+      "params": {
+        "verify": true
+      }
+    },
+    {
+      "action": "inject",
+      "params": {
+        "type": "autounattend",
+        "files": [
+          {
+            "src": "./configs/autounattend.xml",
+            "dest": "/autounattend.xml"
+          }
+        ]
+      }
+    }
+  ],
+  "verify": true,
+  "notes": "Windows 11 ISO. Requires 8GB+ USB stick. Large WIM files may require dual-partition setup (FAT32 + NTFS)."
+}

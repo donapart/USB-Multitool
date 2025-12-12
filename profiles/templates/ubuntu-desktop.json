@@ -1,0 +1,44 @@
+{
+  "name": "Ubuntu Desktop 24.04 LTS",
+  "description": "Ubuntu Desktop ISO with automated installation",
+  "source": {
+    "type": "download",
+    "url": "https://releases.ubuntu.com/24.04/ubuntu-24.04-desktop-amd64.iso",
+    "checksum": "sha256:",
+    "checksumType": "sha256"
+  },
+  "target": {
+    "minSizeGB": 8,
+    "preferredFS": "fat32",
+    "label": "UBUNTU_24_04"
+  },
+  "steps": [
+    {
+      "action": "download",
+      "params": {
+        "verify": true
+      }
+    },
+    {
+      "action": "flash",
+      "params": {
+        "verify": true,
+        "eject": false
+      }
+    },
+    {
+      "action": "inject",
+      "params": {
+        "type": "cloud-init",
+        "files": [
+          {
+            "src": "./configs/ubuntu-user-data.yaml",
+            "dest": "/user-data"
+          }
+        ]
+      }
+    }
+  ],
+  "verify": true,
+  "notes": "Ubuntu 24.04 LTS Desktop ISO. Requires 8GB+ USB stick."
+}

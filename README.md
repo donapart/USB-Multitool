@@ -1,269 +1,306 @@
-# USB Multitool - VS Code Extension
+# 🔌 USB Multitool v2.1 - Power-User Control Panel
 
-Das ultimative Schweizer Taschenmesser für USB-Operationen direkt in VS Code. Entwickelt für Homelab-Enthusiasten, DevOps-Engineers und System-Admins.
+**Ein VS Code Power-Panel für USB-Operationen: Enhanced Flash Wizard, Safety Guards, Profiles, History, QEMU Test-Boot, Ventoy Management, macOS Support, Health Checks, Remote SSH.**
 
-![Version](https://img.shields.io/badge/version-0.0.1-blue)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
-
----
-
-## 🎯 Features
-
-### 🔍 Device Discovery
-- **Automatische Erkennung** aller USB-Laufwerke
-- Zeigt **Größe, Modell, Mountpoint** und Bus-Typ
-- **Safety Guardrails**: System-Disks (C:, /, /boot) sind automatisch geblockt
-- Unterstützt **Windows** (wmic) und **Linux** (lsblk)
-
-### ⚡ Flashing & Imaging
-- **Linux/macOS**: Native `dd` Integration im Terminal
-- **Windows**: PowerShell-basiertes Imaging (Diskpart + Robocopy)
-- **WIM > 4GB Support**: Automatische NTFS Dual-Partition für große Windows ISOs
-- **Dry-Run Modus**: Zeigt was passieren würde, ohne zu schreiben
-- **Verify**: Hash-Verifikation nach dem Schreiben
-
-### 🚀 QEMU Test-Drive
-- **Teste Boot-Sticks ohne Neustart**
-- Startet den physischen USB-Stick direkt in QEMU
-- Perfekt zum Testen von Grub, Ventoy oder Windows Installer
-
-### 📦 Ventoy Integration
-- **Ventoy installieren** (erfordert externes Ventoy-Tool)
-- **ISOs kopieren** mit Fortschrittsanzeige
-- Unterstützt Multi-Boot Sticks
-
-### ⬇️ ISO Downloader
-- **Integrierter Katalog** mit beliebten Distros:
-  - Proxmox VE
-  - Debian
-  - Ubuntu
-  - SystemRescue
-  - Memtest86+
-- **Automatische Checksummen-Prüfung**
-- **Katalog-Update** von Remote-Quelle
-
-### 🔧 Config Generatoren
-- **Cloud-Init (user-data)**: Für automatisierte Linux-Installationen
-- **Windows Autounattend.xml**: Skip OOBE, Auto-Login, Admin-User
-- **Proxmox answer.toml**: Automated Installer für Proxmox VE 8+
-
-### 💾 Backup & Restore
-- **Backup**: USB-Stick als Image sichern (dd dump)
-- **Restore**: Image auf Stick zurückschreiben
-- Perfekt zum Klonen von Rescue-Sticks
-
-### 📝 Audit & History
-- **Vollständiges Logging** aller Operationen
-- **History-View** in der Sidebar
-- Audit-Log in `logs/audit.log`
-
-### 🎨 Webview Flash Wizard
-- **Modernes GUI** statt Command-Line
-- Step-by-Step Wizard
-- Device-Auswahl, Image-Browser, Optionen
+![Version](https://img.shields.io/badge/version-2.1.0-blue)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-green)
 
 ---
 
-## 📋 Alle Commands
+## ✨ Was ist neu in v2.1?
 
-Öffne die Command Palette (`Ctrl+Shift+P`) und tippe "USB":
+### 🍎 macOS Support
+- **Vollständiger macOS Support**: `diskutil` Parsing für Device Discovery
+- **macOS Flash Operations**: `diskutil unmountDisk` + `dd` Integration
+- **macOS Safety Checks**: System-Disk-Erkennung (disk0, /System, /Library)
 
-| Command | Beschreibung |
-|---------|--------------|
-| `USB: Scan Devices` | USB-Geräte erkennen und auflisten |
-| `USB: Flash Image` | Image auf USB schreiben (CLI-Style) |
-| `USB: Flash Wizard (GUI)` | Webview-basierter Flash-Assistent |
-| `USB: Test Boot (QEMU)` | USB-Stick in QEMU starten |
-| `USB: Backup Device to Image` | USB als .img sichern |
-| `USB: Restore Image to Device` | Image auf USB wiederherstellen |
-| `USB: Install Ventoy` | Ventoy auf USB installieren |
-| `USB: Copy ISO to Ventoy` | ISO auf Ventoy-Stick kopieren |
-| `USB: Download ISO` | ISO aus Katalog herunterladen |
-| `USB: Update ISO Catalog` | Katalog aktualisieren |
-| `USB: Generate Config` | Cloud-Init / Autounattend / Proxmox |
+### 📊 Progress Parsing
+- **Echter Fortschrittsbalken**: Parsing von `dd status=progress` Output
+- **Geschwindigkeitsanzeige**: Live MB/s Anzeige während des Flashens
+- **ETA-Berechnung**: Geschätzte verbleibende Zeit
 
----
+### 📋 Profile Templates
+- **4 Vordefinierte Templates**: Ubuntu, Debian, Proxmox, Windows 11
+- **Template Gallery**: Übersichtliche Kategorisierung (Linux, Windows, Virtualization, Rescue)
+- **One-Click Profile Creation**: Profile aus Templates erstellen
 
-## 🖥️ Sidebar Views
+### 🌐 Remote SSH Support
+- **Automatische Erkennung**: SSH, WSL, Container Workspaces
+- **Angepasstes Privilege-Handling**: Sudo-Prompts für Remote-Hosts
+- **USB Passthrough Hinweise**: Warnung bei Remote-Workspaces
 
-Nach der Installation erscheint ein USB-Icon in der Activity Bar mit drei Views:
+### 🏥 Health Check
+- **Quick Health Check**: Read-Test auf ersten/letzten Sektoren
+- **Full Badblocks Check**: Vollständiger Read-Test (langsam, aber gründlich)
+- **I/O Error Detection**: System-Log-Analyse für Fehler
+- **Windows PowerShell Checks**: Health Status via Get-Disk
 
-1. **Devices**: Liste aller erkannten USB-Geräte
-2. **Profiles**: Boot-Kit Profile (JSON-Dateien in `profiles/`)
-3. **History**: Log aller Aktionen in dieser Session
+### 📦 ISO Catalog Auto-Update
+- **Hintergrund-Updates**: Automatische Aktualisierung bei Extension-Start
+- **Update-Benachrichtigungen**: Info bei neuen/aktualisierten ISOs
+- **Event-System**: Katalog-Updates werden geloggt
 
----
+### ⌨️ Keyboard Shortcuts
+- **Ctrl+Shift+U**: Scan Devices
+- **Ctrl+Shift+F**: Flash Wizard öffnen
+- **Ctrl+Shift+L**: Output Logs anzeigen
 
-## ⚙️ Einstellungen
-
-Öffne die VS Code Settings (`Ctrl+,`) und suche nach "USB Multitool":
-
-| Setting | Beschreibung |
-|---------|--------------|
-| `usbMultitool.ventoyPath` | Pfad zu Ventoy2Disk.exe oder Ventoy2Disk.sh |
-
----
-
-## 🔒 Sicherheit
-
-Das Tool implementiert mehrere Sicherheitsebenen:
-
-1. **System-Disk Schutz**: `C:`, `/`, `/boot`, `disk0` sind geblockt
-2. **USB-Only Filter**: Nur Geräte mit BusType=USB werden angezeigt
-3. **Size Validation**: Nur Geräte zwischen 2GB und 2TB
-4. **Confirmation Dialogs**: Modal-Dialoge vor destruktiven Operationen
-5. **Dry-Run Modus**: Testen ohne zu schreiben
+### 🧪 Integration Tests
+- **E2E Tests**: Flash Wizard Integration Tests
+- **Virtual Disk Support**: VHD/VHDX/loopback Test-Skelette
 
 ---
 
-## 📁 Projekt-Struktur
+## ✨ Was war neu in v2.0?
 
-```
-usb-multitool/
-├── src/
-│   ├── extension.ts          # Haupt-Entry-Point
-│   ├── discovery/
-│   │   ├── windows.ts        # Windows Device Discovery (wmic)
-│   │   └── linux.ts          # Linux Device Discovery (lsblk)
-│   ├── engines/
-│   │   ├── interface.ts      # Flash Engine Interface
-│   │   ├── linux.dd.ts       # Linux dd Engine
-│   │   ├── windows.ts        # Windows PowerShell Engine
-│   │   ├── qemu.ts           # QEMU Test-Drive Engine
-│   │   └── ventoy/
-│   │       └── ventoy.ts     # Ventoy Management
-│   ├── generators/
-│   │   ├── cloud-init.ts     # Cloud-Init Generator
-│   │   ├── autounattend.ts   # Windows Autounattend Generator
-│   │   └── proxmox-answer.ts # Proxmox Answer File Generator
-│   ├── net/
-│   │   ├── downloader.ts     # ISO Downloader mit Progress
-│   │   └── catalog-updater.ts# Katalog Auto-Update
-│   ├── providers/
-│   │   ├── devices.ts        # TreeView: Devices
-│   │   ├── profiles.ts       # TreeView: Profiles
-│   │   └── history.ts        # TreeView: History
-│   ├── security/
-│   │   └── guard.ts          # Safety Checks
-│   ├── logging/
-│   │   └── logger.ts         # Audit Logger
-│   ├── utils/
-│   │   ├── system.ts         # System Utilities
-│   │   └── hash-verifier.ts  # Hash Verification
-│   ├── webview/
-│   │   └── flash-wizard.ts   # Webview Flash Wizard
-│   └── data/
-│       └── iso-catalog.json  # ISO Katalog
-├── scripts/
-│   ├── linux/
-│   │   └── flash-dd.sh       # Linux Flash Script
-│   └── windows/
-│       └── create-bootable.ps1 # Windows Flash Script
-├── profiles/
-│   └── proxmox.json          # Beispiel-Profil
-├── resources/
-│   └── usb-icon.svg          # Extension Icon
-├── package.json
-├── tsconfig.json
-└── README.md
-```
+### 🛡️ Kompromisslose Safety
+- **Enhanced Safety Guard**: Blockiert System-Disks mit mehrschichtigen Heuristiken
+- **Typed Confirmation**: 2-Step-Bestätigung mit Code-Eingabe vor destruktiven Operationen
+- **Execution Plan Preview**: Detaillierte Vorschau aller Schritte vor dem Flashen
+- **Dry-Run Modus**: Simuliert Operationen ohne Schreibzugriff
+- **Audit-Log**: Strukturierte JSON-Lines Logs + Output Channel
+
+### 🧙 Enhanced Flash Wizard
+- **5-Step Wizard UI**: Modernes Webview mit Schritt-für-Schritt Führung
+- **Live Progress**: Echtzeit-Fortschritt mit Cancel-Option
+- **Operation Logs**: Live-Protokoll im Wizard sichtbar
+- **Device Validation**: Inline-Prüfung während der Auswahl
+
+### 📋 Profile System
+- **CRUD für Profiles**: Erstellen, Bearbeiten, Duplizieren, Löschen
+- **JSON/YAML Support**: Flexible Profilformate
+- **Apply Profile**: One-Click Anwendung von Bootkit-Rezepten
+- **TreeView Integration**: Profiles direkt in der Sidebar
+
+### 🏗️ Core Architecture
+- **Job System**: Status-Tracking (queued/running/succeeded/failed/canceled)
+- **Operation Executor**: Zentrale Orchestrierung mit Safety-Flow
+- **Structured Logging**: JSON-Lines + VS Code Output Channel
+- **Elevation Detection**: Windows Admin-Erkennung mit hilfreichen Hinweisen
 
 ---
 
-## 🚀 Entwicklung
+## 📦 Installation
 
-### Voraussetzungen
-- Node.js 18+
-- VS Code 1.90+
-
-### Setup
 ```bash
-# Dependencies installieren
-npm install
-
-# Kompilieren
-npm run compile
-
-# Extension starten (F5 in VS Code)
+# Via VSIX
+code --install-extension usb-multitool-2.1.0.vsix
 ```
 
-### VSIX Packen
-```bash
-npx @vscode/vsce package
-```
+Oder in VS Code: `Extensions: Install from VSIX...`
 
 ---
 
-## 🔧 Systemanforderungen
+## 🚀 Features
 
-### Windows
-- PowerShell 5.1+
-- Administrator-Rechte für Disk-Operationen
-- Optional: QEMU für Test-Drive
+### 1. Device Discovery
+- Erkennt alle USB-Geräte mit Details (Model, Serial, Size, Bus)
+- Automatischer System-Disk-Schutz
+- Refresh-Button in der Sidebar
 
-### Linux
-- `lsblk`, `dd` (Standard auf allen Distros)
-- `sudo` für Disk-Operationen
-- Optional: `qemu-system-x86_64` für Test-Drive
+### 2. Flash Wizard (GUI)
+```
+Command: USB: Flash Wizard (GUI)
+```
+- Step 1: Image auswählen (ISO/IMG)
+- Step 2: Ziel-Device auswählen
+- Step 3: Optionen (Verify, Eject, Dry-Run)
+- Step 4: Execution Plan + Typed Confirmation
+- Step 5: Progress + Live Logs + Cancel
 
----
+### 3. Safety Guards
+```typescript
+// Automatische Blockierung von:
+- System-Disks (/dev/sda, PHYSICALDRIVE0, disk0)
+- Kritische Mountpoints (/, /boot, C:, /home)
+- Non-USB Devices bei destruktiven Operationen
+- Zu kleine (<2GB) oder verdächtig große Devices
+```
 
-## 📄 Profile (Boot-Kits)
+### 4. Profiles & Templates
+```
+Commands:
+- USB: Create Profile
+- USB: Create Profile from Template
+- USB: Show Template Gallery
+```
 
-Profile sind JSON-Dateien, die reproduzierbare USB-Stick-Rezepte definieren:
+**Vordefinierte Templates:**
+- Ubuntu Desktop 24.04 LTS
+- Debian 12 Netinst
+- Proxmox VE 8.2
+- Windows 11 Installation Media
 
+Profile-Struktur (JSON):
 ```json
 {
-  "name": "Proxmox VE 8.2",
+  "name": "Ubuntu 24.04 Desktop",
   "source": {
     "type": "download",
     "url": "https://...",
     "checksum": "sha256:..."
   },
   "target": {
-    "min_size_gb": 4
+    "minSizeGB": 8,
+    "preferredFS": "fat32"
   },
   "steps": [
-    { "action": "flash", "tool": "dd" }
+    { "action": "download" },
+    { "action": "flash" }
   ],
-  "verify": true,
-  "notes": "Standard Proxmox Installer"
+  "verify": true
 }
 ```
 
-Lege Profile in `profiles/` ab, sie erscheinen automatisch in der Sidebar.
+### 5. Ventoy Management
+```
+Commands:
+- USB: Install Ventoy
+- USB: Copy ISO to Ventoy
+```
+
+### 6. QEMU Test-Boot
+```
+Command: USB: Test Boot (QEMU)
+```
+Testet USB-Stick in VM ohne Reboot.
+
+### 7. Config Generators
+```
+Command: USB: Generate Config
+```
+- Cloud-Init (user-data) für Linux/Proxmox
+- Autounattend.xml für Windows
+- answer.toml für Proxmox Automated Install
+
+### 8. Backup & Restore
+```
+Commands:
+- USB: Backup Device to Image
+- USB: Restore Image to Device
+```
+
+### 9. Health Check
+```
+Commands:
+- USB: Health Check (Quick)
+- USB: Health Check (Full - Slow)
+```
+Quick Check: Read-Test auf ersten/letzten Sektoren (schnell)
+Full Check: Badblocks Read-Test auf allen Sektoren (langsam, gründlich)
+
+### 10. Remote SSH Support
+Automatische Erkennung von Remote-Workspaces (SSH, WSL, Container).
+Angepasstes Privilege-Handling mit hilfreichen Hinweisen.
 
 ---
 
-## 🐛 Bekannte Einschränkungen
+## ⚙️ Settings
 
-- **macOS**: Device Discovery noch nicht implementiert
-- **Windows Raw Write**: Nutzt File-Copy statt Raw-Write (wie Rufus)
-- **Ventoy**: Erfordert externes Ventoy-Tool im PATH oder konfiguriert
-
----
-
-## 📜 Changelog
-
-### v0.0.1 (Initial Release)
-- Device Discovery (Windows/Linux)
-- Flash Engine mit Dry-Run und Verify
-- QEMU Test-Drive
-- Ventoy Integration
-- ISO Downloader mit Katalog
-- Config Generatoren (Cloud-Init, Autounattend, Proxmox)
-- Backup/Restore
-- Webview Flash Wizard
-- Audit Logging
+| Setting | Default | Beschreibung |
+|---------|---------|--------------|
+| `usbMultitool.verifyAfterFlash` | `false` | Automatische Verifikation nach Flash |
+| `usbMultitool.ejectAfterFlash` | `true` | Device nach Flash sicher auswerfen |
+| `usbMultitool.showExecutionPlan` | `true` | Execution Plan vor destruktiven Ops zeigen |
+| `usbMultitool.confirmationMode` | `typed` | `typed`, `dialog`, oder `both` |
+| `usbMultitool.downloadDirectory` | `""` | Standard-Download-Verzeichnis |
+| `usbMultitool.ventoyPath` | `""` | Pfad zu Ventoy2Disk |
+| `usbMultitool.qemuPath` | `""` | Pfad zu qemu-system-x86_64 |
+| `usbMultitool.logLevel` | `info` | `debug`, `info`, `warn`, `error` |
 
 ---
 
-## 📝 Lizenz
+## 🔐 Privilege Handling
 
-MIT License
+### Windows
+Die Extension erkennt fehlende Admin-Rechte und zeigt:
+- Warnung mit Erklärung
+- Anleitung: "VS Code als Administrator starten"
+- Retry-Option nach Elevation
+
+### Linux
+- `sudo` Prefix automatisch für dd-Commands
+- Terminal zeigt Passwort-Prompt
+- `pkexec` als Fallback für GUI-basierte Elevation
 
 ---
 
-## 🙏 Credits
+## 📜 Audit Log
 
-Entwickelt für das Homelab. Inspiriert von Rufus, Etcher und Ventoy.
+Alle Operationen werden geloggt:
+```
+[2025-12-12T10:30:15.123Z] ℹ️ [Flash] Started: flash
+[2025-12-12T10:30:15.234Z] ℹ️ [Safety] Check passed for /dev/sdb
+[2025-12-12T10:35:22.456Z] ✅ [Flash] Completed: flash (307234ms)
+```
+
+**Log-Dateien:**
+- Session-Logs im Output Channel
+- Persistente Logs in `.usb-multitool/logs/audit-YYYY-MM-DD.jsonl`
+
+---
+
+## 🧪 Development
+
+```bash
+# Dependencies
+npm install
+
+# Compile
+npm run compile
+
+# Watch
+npm run watch
+
+# Package
+npx vsce package --no-dependencies
+```
+
+---
+
+## 📁 Project Structure
+
+```
+usb-multitool/
+├── src/
+│   ├── core/                  # Core Architecture
+│   │   ├── types.ts           # Job, Plan, Safety Types
+│   │   ├── job-manager.ts     # Job Queue Management
+│   │   ├── logging/           # Structured Logger
+│   │   ├── safety/            # Guards, Confirmation, Plan Builder
+│   │   └── operations/        # Flash, Backup Handlers
+│   ├── providers/             # TreeView Providers
+│   ├── engines/               # OS-specific Engines
+│   ├── generators/            # Config Generators
+│   ├── webview/               # Enhanced Flash Wizard
+│   └── extension.ts           # Main Entry Point
+├── profiles/                  # Example Profiles
+├── scripts/                   # Companion Scripts
+└── package.json
+```
+
+---
+
+## ⚠️ Disclaimer
+
+**WARNUNG**: Diese Extension schreibt direkt auf Speichergeräte. Falsche Auswahl kann zu Datenverlust führen!
+
+Die Safety Guards sind keine Garantie. Immer:
+1. Device ID doppelt prüfen
+2. Wichtige Daten vorher sichern
+3. Im Zweifel Dry-Run nutzen
+
+---
+
+## 📝 License
+
+MIT License - siehe [LICENSE](LICENSE)
+
+---
+
+## 🤝 Contributing
+
+Pull Requests willkommen! Bitte beachten:
+- TypeScript strict mode
+- Tests für Safety Guards
+- Keine Breaking Changes ohne Major Version

@@ -27,6 +27,10 @@ export class DeviceProvider implements vscode.TreeDataProvider<DeviceItem> {
                 this.cachedDisks = await this.winDiscovery.scan();
             } else if (process.platform === 'linux') {
                 this.cachedDisks = await this.linuxDiscovery.scan();
+            } else if (process.platform === 'darwin') {
+                const { MacOSDiscovery } = await import('../discovery/macos');
+                const macDiscovery = new MacOSDiscovery();
+                this.cachedDisks = await macDiscovery.scan();
             } else {
                  this.cachedDisks = []; 
             }
@@ -60,6 +64,10 @@ export class DeviceProvider implements vscode.TreeDataProvider<DeviceItem> {
             disks = await this.winDiscovery.scan();
         } else if (process.platform === 'linux') {
             disks = await this.linuxDiscovery.scan();
+        } else if (process.platform === 'darwin') {
+            const { MacOSDiscovery } = await import('../discovery/macos');
+            const macDiscovery = new MacOSDiscovery();
+            disks = await macDiscovery.scan();
         }
         
         return disks.map(disk => ({

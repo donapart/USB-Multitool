@@ -1,0 +1,43 @@
+{
+  "name": "Proxmox VE 8.2",
+  "description": "Proxmox Virtual Environment 8.2 with automated installation",
+  "source": {
+    "type": "download",
+    "url": "https://enterprise.proxmox.com/iso/proxmox-ve_8.2-1.iso",
+    "checksum": "sha256:",
+    "checksumType": "sha256"
+  },
+  "target": {
+    "minSizeGB": 4,
+    "preferredFS": "hidden",
+    "label": "PROXMOX_8_2"
+  },
+  "steps": [
+    {
+      "action": "download",
+      "params": {
+        "verify": true
+      }
+    },
+    {
+      "action": "flash",
+      "params": {
+        "verify": true
+      }
+    },
+    {
+      "action": "inject",
+      "params": {
+        "type": "proxmox-answer",
+        "files": [
+          {
+            "src": "./configs/proxmox-answer.toml",
+            "dest": "/answer.toml"
+          }
+        ]
+      }
+    }
+  ],
+  "verify": true,
+  "notes": "Proxmox VE 8.2 ISO. Requires 4GB+ USB stick. Automated installation via answer.toml."
+}

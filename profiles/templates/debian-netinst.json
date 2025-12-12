@@ -1,0 +1,31 @@
+{
+  "name": "Debian 12 Netinst",
+  "description": "Debian 12 minimal network installer",
+  "source": {
+    "type": "download",
+    "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-12.7.0-amd64-netinst.iso",
+    "checksum": "sha256:",
+    "checksumType": "sha256"
+  },
+  "target": {
+    "minSizeGB": 4,
+    "preferredFS": "fat32",
+    "label": "DEBIAN_12"
+  },
+  "steps": [
+    {
+      "action": "download",
+      "params": {
+        "verify": true
+      }
+    },
+    {
+      "action": "flash",
+      "params": {
+        "verify": true
+      }
+    }
+  ],
+  "verify": true,
+  "notes": "Debian 12 minimal installer. Requires 4GB+ USB stick. Network connection required during installation."
+}
